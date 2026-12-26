@@ -6,7 +6,20 @@ import { github } from "../assets";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 import SectionWrapper from "./hoc/SectionWrapper";
-import { Link } from "react-router-dom";
+
+interface ProjectTag {
+  name: string;
+  color: string;
+}
+
+interface Project {
+  name: string;
+  description: string;
+  tags: ProjectTag[];
+  image: string;
+  source_code_link?: string;
+  project_link?: string;
+}
 
 const ProjectCard = ({
   index,
@@ -16,21 +29,10 @@ const ProjectCard = ({
   image,
   project_link,
   source_code_link,
-}: {
-  index: number;
-  name: string;
-  description: string;
-  tags: {
-    name: string;
-    color: string;
-  }[];
-  image: string;
-  project_link: string;
-  source_code_link: string;
-}) => {
+}: Project & { index: number }) => {
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.5, 0.75)}
+      variants={fadeIn("up", "spring", index * 0.25, 0.75)}
       initial="hidden"
       animate="show"
     >
@@ -42,30 +44,40 @@ const ProjectCard = ({
         }}
         className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full"
       >
-        <Link
-          to={project_link}
-          target="blank"
-          className="relative w-full h-[230px] cursor-pointer"
+        <a
+          href={project_link || source_code_link || "#"}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${name} — open project`}
+          className="block relative w-full h-[230px] cursor-pointer"
         >
           <img
             src={image}
-            alt="project_image"
+            alt={`${name} preview`}
+            loading="lazy"
+            decoding="async"
             className="object-cover w-full h-full rounded-2xl"
           />
 
-          <div className="absolute inset-0 flex justify-end m-3 card-img_hover">
-            <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className="flex items-center justify-center w-10 h-10 rounded-full cursor-pointer black-gradient"
+          {source_code_link && (
+            <span
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                window.open(source_code_link, "_blank", "noreferrer");
+              }}
+              title="Source code"
+              className="absolute inset-0 m-3 h-10 w-10 flex items-center justify-center rounded-full black-gradient card-img_hover cursor-pointer"
+              style={{ left: "auto", right: 0 }}
             >
               <img
                 src={github}
-                alt="source code"
-                className="object-contain w-1/2 h-1/2"
+                alt=""
+                className="object-contain w-1/2 h-1/2 pointer-events-none"
               />
-            </div>
-          </div>
-        </Link>
+            </span>
+          )}
+        </a>
 
         <div className="mt-5">
           <h3 className="text-white font-bold text-[24px]">{name}</h3>
@@ -84,6 +96,29 @@ const ProjectCard = ({
             </p>
           ))}
         </div>
+
+        <div className="flex gap-3 mt-4">
+          {project_link && (
+            <a
+              href={project_link}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[13px] font-semibold text-white bg-p2 px-4 py-2 rounded-lg"
+            >
+              Live ↗
+            </a>
+          )}
+          {source_code_link && (
+            <a
+              href={source_code_link}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[13px] font-semibold text-white border border-white/20 px-4 py-2 rounded-lg"
+            >
+              Code
+            </a>
+          )}
+        </div>
       </Tilt>
     </motion.div>
   );
@@ -94,7 +129,7 @@ const Works = () => {
     <>
       <motion.div variants={textVariant()}>
         <p className={`${styles.sectionSubText} `}>My work</p>
-        <h2 className={`${styles.sectionHeadText}`}>Projects.</h2>
+        <h2 className={`${styles.sectionHeadText} `}>Projects.</h2>
       </motion.div>
 
       <div className="flex w-full">
@@ -104,7 +139,7 @@ const Works = () => {
           animate="show"
           className="mt-3 text-secondary text-[17px] max-w-3xl leading-[30px]"
         >
-          Following projects showcases my skills and experience through
+          Following projects showcase my skills and experience through
           real-world examples of my work. Each project is briefly described with
           links to code repositories and live demos in it. It reflects my
           ability to solve complex problems, work with different technologies,
@@ -121,4 +156,4 @@ const Works = () => {
   );
 };
 
-export default SectionWrapper(Works, "Works");
+export default SectionWrapper(Works, "work");

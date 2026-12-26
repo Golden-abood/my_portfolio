@@ -1,4 +1,5 @@
 import "./App.css";
+import { lazy } from "react";
 import { BrowserRouter } from "react-router-dom";
 import {
   Navbar,
@@ -8,8 +9,13 @@ import {
   Tech,
   Works,
   Contact,
-  StarsCanvas,
 } from "./components/index";
+import { Lazy3D } from "./components/canvas";
+
+const StarsCanvas = lazy(
+  () => import("./components/canvas/Stars").then((m) => ({ default: m.default }))
+);
+
 function App() {
   return (
     <BrowserRouter>
@@ -25,7 +31,9 @@ function App() {
         {/* <Feedbacks /> */}
         <div className="relative z-0">
           <Contact />
-          <StarsCanvas />
+          <Lazy3D>
+            <StarsCanvas />
+          </Lazy3D>
         </div>
       </div>
     </BrowserRouter>

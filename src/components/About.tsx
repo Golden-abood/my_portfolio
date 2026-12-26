@@ -17,7 +17,7 @@ const ServiceCard = ({
 }) => {
   return (
     <Tilt
-      clasName="xs:w-[250px] w-full"
+      className="xs:w-[250px] w-full"
       key={itemKey}
       options={{
         max: 45,
@@ -52,14 +52,16 @@ const About = () => {
         variants={fadeIn("", "", 0.1, 1)}
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
-        I'm a skilled software developer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React, Node.js. I'm a quick
-        learner and collaborate closely with clients to create efficient,
-        scalable, and user-friendly solutions that solve real-world problems.
-        Let's work together to bring your ideas to life!
+        I'm a Full-Stack Developer with 4 years of experience across three
+        companies and freelance projects — building production interfaces with
+        React, Next.js, Vue and Nuxt on top of Node.js services and SQL
+        databases, with a strong focus on performance engineering, motion-driven
+        UI and measurable quality. Currently contributing to enterprise
+        customer-support and accounting systems at SandLogix. Let's work
+        together to bring your ideas to life!
       </motion.p>
 
-      <div className="grid grid-cols-2 gap-10 mt-20 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-10 mt-20 md:grid-cols-4">
         {services.map((service, index) => (
           <ServiceCard
             key={service.title}

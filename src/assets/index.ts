@@ -1,4 +1,4 @@
-import logo from "./logo.svg";
+﻿import logo from "./logo.svg";
 import backend from "./backend.png";
 import creator from "./creator.png";
 import mobile from "./mobile.png";
@@ -12,49 +12,53 @@ import css from "./tech/css.png";
 import docker from "./tech/docker.png";
 import figma from "./tech/figma.png";
 import git from "./tech/git.png";
+import graphql from "./tech/graphqL.png";
 import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
 import mongodb from "./tech/mongodb.png";
+import nestjs from "./tech/nestjs.png";
 import nodejs from "./tech/nodejs.png";
 import reactjs from "./tech/reactjs.png";
 import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
-import threejs from "./tech/threejs.svg";
 import vuejs from "./tech/Vue.js.png";
 import nuxtjs from "./tech/nuxt.png";
 import pinia from "./tech/pinia.png";
-import gsap from "./tech/gsap.svg";
+import gsapIcon from "./tech/gsap.png";
 import framermotion from "./tech/framericon.png";
 import nextjs from "./tech/nextjs.png";
-import grqphql from "./tech/graphqL.png";
+import expressjs from "./tech/expressjs.png";
 import ejad from "./company/ejad.png";
 import molham from "./company/molham.jpeg";
-import meta from "./company/meta.png";
-import shopify from "./company/shopify.png";
-import starbucks from "./company/starbucks.png";
-import tesla from "./company/tesla.png";
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
-import calibro from "./projects/calibro.png";
-import wareed from "./projects/wareed.png";
-import cyborg from "./projects/cyborg.png";
-import liberty from "./projects/liberty.png";
-import ycdirectory from "./projects/ycdirectory.png";
-import maqam from "./projects/maqam.png";
-import anime from "./projects/anime-vault.png";
-import rouvana from "./projects/rouvana-tours.png";
-import xora from "./projects/xora.png";
-import golden from "./projects/golden.png";
-import aora from "./projects/aora.png";
-import linkedin from "./projects/Linkedin.png";
-import zentry from "./projects/zentry_2.png";
-import ecommerce from "./projects/ecommerce.png";
-import erp from "./projects/erp.png";
-import surveys from "./projects/slick_surveys.webp";
-import school from "./projects/school_projects_map.png";
-import slickSurveys from "./projects/surveys.webp";
+import sandlogix from "./company/sandlogix.svg";
+import calibro from "./projects/calibro.webp";
+import wareed from "./projects/wareed.webp";
+import cyborg from "./projects/cyborg.webp";
+import liberty from "./projects/liberty.webp";
+import ycdirectory from "./projects/ycdirectory.webp";
+import maqam from "./projects/maqam.webp";
+import anime from "./projects/anime-vault.webp";
+import rouvana from "./projects/rouvana-tours.webp";
+import xora from "./projects/xora.webp";
+import golden from "./projects/golden.webp";
+import aora from "./projects/aora.webp";
+import linkedin from "./projects/linkedin.webp";
+import zentry from "./projects/zentry_2.webp";
+import ecommerce from "./projects/ecommerce.webp";
+import erp from "./projects/erp.webp";
+import school from "./projects/school_projects_map.webp";
+import slickSurveys from "./projects/slick_surveys.webp";
+import surveys from "./projects/surveys.webp";
+import csPlatform from "./projects/cs-platform.webp";
+import erpAccounting from "./projects/erp-accounting.webp";
+import perfJourneys from "./projects/perf-journeys.webp";
+import syc from "./projects/syc.webp";
+import reportingDashboard from "./projects/reporting-dashboard.webp";
+import kmlToolkit from "./projects/kml-toolkit.webp";
+import masarifiApp from "./projects/masarifi.webp";
+import quranLegends from "./projects/quran-legends.webp";
+import goldenEarth from "./projects/goldenearth.webp";
 
 export {
   logo,
@@ -69,30 +73,24 @@ export {
   docker,
   figma,
   git,
+  graphql,
   html,
   javascript,
   mongodb,
+  nestjs,
   nodejs,
   reactjs,
   redux,
   tailwind,
   typescript,
-  threejs,
   vuejs,
   nuxtjs,
   pinia,
   nextjs,
-  grqphql,
-  gsap,
+  expressjs,
+  gsapIcon,
   framermotion,
-  meta,
-  shopify,
-  starbucks,
-  tesla,
-  carrent,
-  jobit,
   ejad,
-  tripguide,
   bgOutlines,
   magic,
   calibro,
@@ -110,8 +108,19 @@ export {
   zentry,
   ecommerce,
   molham,
-  erp, 
-  school, 
+  sandlogix,
+  erp,
+  school,
   surveys,
-  slickSurveys
+  slickSurveys,
+  csPlatform,
+  erpAccounting,
+  perfJourneys,
+  syc,
+  reportingDashboard,
+  kmlToolkit,
+  masarifiApp,
+  quranLegends,
+  goldenEarth,
 };
+

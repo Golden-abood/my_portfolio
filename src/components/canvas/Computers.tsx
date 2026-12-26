@@ -1,11 +1,16 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 
 import CanvasLoader from "../Loader";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { useInView, useMediaQuery, usePrefersReducedMotion } from "../../hooks/use3d";
+import { hasWebGL } from "../../utils/webgl";
+
+useGLTF.preload("/desktop_pc/scene.glb");
 
 const Computers = ({ isMobile }: { isMobile: boolean }) => {
-  const computer = useGLTF("./desktop_pc/scene.gltf");
+  const computer = useGLTF("/desktop_pc/scene.glb");
 
   return (
     <mesh>
@@ -21,9 +26,6 @@ const Computers = ({ isMobile }: { isMobile: boolean }) => {
       <pointLight intensity={1} />
       <primitive
         object={computer.scene}
-        // scale={isMobile ? 0.7 : 0.75}
-        // position={isMobile ? [0, -3.5, -2.2] : [0, -3.25, -1.5]}
-        // position={isMobile ? [0, -3, 0] : [0, -3.25, -1.5]}
         position={isMobile ? [0, -2.5, -1] : [0, -3.25, -1.5]}
         scale={isMobile ? 0.6 : 0.75}
         rotation={[-0.01, -0.2, -0.1]}
@@ -32,50 +34,48 @@ const Computers = ({ isMobile }: { isMobile: boolean }) => {
   );
 };
 
+/**
+ * Hero 3D canvas.
+ * - Removed `preserveDrawingBuffer` (caused "GPU stall due to ReadPixels" warnings).
+ * - Absolute model path + preload (was relative `./desktop_pc/...`).
+ * - Skipped entirely on mobile / reduced-motion / no WebGL (was only `display:none` —
+ *   the 15 MB model and the three.js bundle still loaded on phones).
+ * - Frameloop gated by an IntersectionObserver so it never burns GPU offscreen.
+ */
 const ComputersCanvas = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Add a listener for changes to the screen size
-    const mediaQuery = window.matchMedia("(max-width: 500px)");
-
-    // Set the initial value of the `isMobile` state variable
-    setIsMobile(mediaQuery.matches);
-
-    // Define a callback function to handle changes to the media query
-    const handleMediaQueryChange = (event: MediaQueryListEvent) => {
-      setIsMobile(event.matches);
-    };
-
-    // Add the callback function as a listener for changes to the media query
-    mediaQuery.addEventListener("change", handleMediaQueryChange);
-
-    // Remove the listener when the component is unmounted
-    return () => {
-      mediaQuery.removeEventListener("change", handleMediaQueryChange);
-    };
-  }, []);
+  const { ref, inView, mounted } = useInView<HTMLDivElement>("300px");
+  const isMobile = useMediaQuery("(max-width: 500px)");
+  const reduced = usePrefersReducedMotion();
+  const skip = !hasWebGL || isMobile || reduced;
 
   return (
-    <Canvas
-      className="w-full h-full"
-      frameloop="demand"
-      shadows
-      dpr={[1, 2]}
-      camera={{ position: [20, 3, 5], fov: 25 }}
-      gl={{ preserveDrawingBuffer: true }}
-    >
-      <Suspense fallback={<CanvasLoader />}>
-        <OrbitControls
-          enableZoom={false}
-          maxPolarAngle={Math.PI / 2}
-          minPolarAngle={Math.PI / 2}
-        />
-        <Computers isMobile={isMobile} />
-      </Suspense>
-
-      <Preload all />
-    </Canvas>
+    <div ref={ref as React.RefObject<HTMLDivElement>} className="w-full h-full">
+      {mounted &&
+        !skip && (
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={<CanvasLoader />}>
+              <Canvas
+                className="w-full h-full"
+                frameloop={inView ? "demand" : "never"}
+                shadows
+                dpr={[1, 1.5]}
+                camera={{ position: [20, 3, 5], fov: 25 }}
+                gl={{ antialias: true, powerPreference: "high-performance" }}
+              >
+                <Suspense fallback={<CanvasLoader />}>
+                  <OrbitControls
+                    enableZoom={false}
+                    maxPolarAngle={Math.PI / 2}
+                    minPolarAngle={Math.PI / 2}
+                  />
+                  <Computers isMobile={isMobile} />
+                </Suspense>
+                <Preload all />
+              </Canvas>
+            </Suspense>
+          </ErrorBoundary>
+        )}
+    </div>
   );
 };
 

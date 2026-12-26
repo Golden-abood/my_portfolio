@@ -1,8 +1,16 @@
+import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import { useMediaQuery, usePrefersReducedMotion } from "../hooks/use3d";
+import { hasWebGL } from "../utils/webgl";
+
+const ComputersCanvas = lazy(
+  () => import("./canvas/Computers").then((m) => ({ default: m.default }))
+);
 
 const Hero = () => {
+  const isMobile = useMediaQuery("(max-width: 500px)");
+  const skip3D = !hasWebGL || isMobile || usePrefersReducedMotion();
   return (
     <section className="relative w-full h-screen mx-auto">
       <div
@@ -22,10 +30,14 @@ const Hero = () => {
           </p>
         </div>
       </div>
-      
-      <div className="relative w-full h-full hidden sm:block">
-        <ComputersCanvas />
-      </div>
+
+      {!skip3D && (
+        <div className="relative w-full h-full hidden sm:block">
+          <Suspense fallback={null}>
+            <ComputersCanvas />
+          </Suspense>
+        </div>
+      )}
 
       <div className="absolute flex items-center justify-center w-full xs:bottom-10 bottom-32">
         <a href="#about">
