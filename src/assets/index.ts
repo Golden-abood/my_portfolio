@@ -43,7 +43,7 @@ import rouvana from "./projects/rouvana-tours.webp";
 import xora from "./projects/xora.webp";
 import golden from "./projects/golden.webp";
 import aora from "./projects/aora.webp";
-import linkedin from "./projects/linkedin.webp";
+import linkedin from "./projects/Linkedin.webp";
 import zentry from "./projects/zentry_2.webp";
 import ecommerce from "./projects/ecommerce.webp";
 import erp from "./projects/erp.webp";
