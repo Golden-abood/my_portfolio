@@ -25,8 +25,8 @@ const Hero = () => {
             Hi, I'm <span className="text-p2"> Abdullah</span>
           </h1>
           <p className={`${styles.heroSubText} mt-2  text-white-100`}>
-            Transforming Ideas into Intuitive
-            <br className="hidden sm:block" /> and Aesthetic Web Interfaces.
+            Building ERP &amp; Business Systems
+            <br className="hidden sm:block" /> with Interfaces That Feel Alive.
           </p>
         </div>
       </div>

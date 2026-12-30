@@ -53,11 +53,13 @@ const About = () => {
         className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
       >
         I'm a Full-Stack Developer with 4 years of experience across three
-        companies and freelance projects — building production interfaces with
-        React, Next.js, Vue and Nuxt on top of Node.js services and SQL
-        databases, with a strong focus on performance engineering, motion-driven
-        UI and measurable quality. Currently contributing to enterprise
-        customer-support and accounting systems at SandLogix. Let's work
+        companies and freelance projects — building ERP modules, enterprise
+        business systems and production interfaces with React, Next.js, Vue and
+        Nuxt on top of Node.js services and SQL databases. At SandLogix I work
+        on the ERP Accounting module and the ShamCash admin suite inside a
+        multi-product customer-support platform; previously I contributed to
+        Slick ERP across web, API and mobile. I also bring performance
+        engineering, motion-driven UI and measurable quality. Let's work
         together to bring your ideas to life!
       </motion.p>
 

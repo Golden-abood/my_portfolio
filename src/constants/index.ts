@@ -62,8 +62,8 @@ const navLinks = [
 ];
 
 const services = [
-  { title: "Frontend Developer", icon: web },
-  { title: "Full-Stack Developer", icon: backend },
+  { title: "Full-Stack & ERP", icon: backend },
+  { title: "Frontend Engineering", icon: web },
   { title: "React Native Developer", icon: mobile },
   { title: "Performance & Motion", icon: framermotion },
 ];
@@ -100,9 +100,9 @@ const experiences = [
     iconBg: "#0b1019",
     date: "April 2026 - Present",
     points: [
-      "Building enterprise systems with Next.js, React 19 and TypeScript — a customer-support platform (centers, teams, users, shifts, consent forms, holidays, transfers, offline sync) and the ERP accounting module (journal entries, cost centers, control accounts, cash flow, approval workflows).",
-      "Improved application performance with Next.js rendering and caching strategies: PPR / Cache Components, server-side caching with revalidation, lazy-loaded dialogs and Suspense boundaries.",
-      "Designed and built a Playwright-based performance testing framework — 18 user journeys, 12 conversation benchmarks and 29 measured metrics with baseline-vs-candidate comparison.",
+      "Building the front end of the SandLogix ERP Accounting module — journal entries, cost centers, control accounts and cash flow — plus approval-workflow features: request types, requests & work items, rejection reasons and ownerships.",
+      "On the multi-product Customer Support Platform, built the ShamCash admin suite — verification workflow & report, personal/commercial/organization/government account management, sub-accounts, account history logs, requests report — and the Pending Logs sync/retry + multi-stage manual approval flow.",
+      "Improved application performance with Next.js PPR / Cache Components, server-side caching with revalidation, lazy-loaded dialogs and Suspense boundaries; built a Playwright performance framework (18 journeys, 12 benchmarks, 29 measured metrics).",
     ],
   },
   {
@@ -112,10 +112,10 @@ const experiences = [
     iconBg: "#052844",
     date: "May 2025 - Mar 2026",
     points: [
-      "Contributed to Slick ERP, an Nx-monorepo enterprise platform (React, Node.js, tRPC, Drizzle + Kysely, PostgreSQL): survey data workflows (Excel import/export with scoring, submissions report history, Arabic consent forms), permission-aware invitations and notifications, and server-side pagination.",
+      "Contributed as a Full-Stack Developer across web, API, shared libraries and mobile to Slick ERP — an existing Nx-monorepo enterprise platform (React, Node.js, tRPC, Drizzle/Kysely, PostgreSQL) for field surveys and beneficiary management.",
+      "Delivered data workflows (Excel import/export with scoring, submissions report history, Arabic consent forms with autocomplete, archived surveys, program sections, donors), permission-aware invitations and notifications, AG Grid filter persistence and server-side beneficiary pagination.",
       "Worked on Slick Surveys (React Native + Expo, tRPC, expo-sqlite + Drizzle): refactored survey field UIs, built a file viewer and empty states, fixed RTL/localization and added iOS HEIC→JPEG conversion.",
-      "Built the Molham Reporting Dashboard (Next.js, MapLibre + Google Maps, next-intl): interactive map, type/status filters and an internal impact-records API.",
-      "Contributed to SYC, a startup-application platform (TanStack Start, Express + tRPC, Drizzle/Kysely, Better-Auth, BullMQ): founder dashboard, application form and application detail/edit flow.",
+      "Built the Molham Reporting Dashboard (Next.js, MapLibre + Google Maps, next-intl) and contributed to SYC (TanStack Start, Express + tRPC, Better-Auth, BullMQ).",
     ],
   },
   {
@@ -156,9 +156,10 @@ interface Project {
   image: string;
   source_code_link?: string;
   project_link?: string;
+  status?: string;
 }
 
-const projects: Project[] = [
+const projectsData: Project[] = [
   {
     name: "Performance Study & perf-journeys",
     description:
@@ -173,9 +174,9 @@ const projects: Project[] = [
     source_code_link: "https://gitlab.com/abdullah_zahabi/customer-support-compare",
   },
   {
-    name: "Customer Support Platform",
+    name: "Customer Support Platform — ShamCash Admin",
     description:
-      "Enterprise customer-support web platform (SandLogix) built with Next.js 16, React 19 and TypeScript. Developed core modules end-to-end: centers, teams, users & shifts management, consent forms, holidays, employee transfers, account-edit requests, actions history with infinite scroll and offline 'pending logs' sync with retry. Performance work spans PPR / Cache Components, a server-side use-cache data layer with revalidateTag, lazy-loaded dialogs and Suspense boundaries.",
+      "Multi-product customer-support platform (SandLogix) shipped with product modules per deployment (ShamCash, Namaa) on Next.js 16, React 19 and TypeScript. Built the ShamCash admin suite: verification workflow & report, personal/commercial/organization/government account management, sub-accounts, account history logs, requests report, and Pending Logs — a sync-day/retry pipeline plus a multi-stage manual approval flow (assignments, file responses, owner review, manager approval, batches). Also delivered core modules: centers, teams, users, shifts, holidays, employee transfers and account-edit requests. Performance work spans PPR / Cache Components, server-side caching with revalidateTag, lazy-loaded dialogs and Suspense boundaries.",
     tags: [
       { name: "Next.js 16", color: "white-text-gradient" },
       { name: "React 19", color: "blue-text-gradient" },
@@ -187,7 +188,7 @@ const projects: Project[] = [
   {
     name: "ERP — Accounting Module",
     description:
-      "The accounting module of the SandLogix ERP: journal entries with double-entry lines (local debit/credit), posting and closing with validation, reversal prevention and attachments; cost centers, control accounts and cash flow with dynamic tree-based selections; plus approval workflows (request types, requests & work items, rejection reasons) with permissions.",
+      "Built the front end of the SandLogix ERP Accounting module: journal entries with double-entry lines (local debit/credit), posting and closing with validation, reversal prevention and attachments; cost centers, control accounts and cash flow with dynamic tree-based selections and classification constraints. Also built the approval-workflow module: request types, requests & work items, rejection reasons and ownerships with role-filtered navigation and backend API integration.",
     tags: [
       { name: "Next.js", color: "white-text-gradient" },
       { name: "TypeScript", color: "blue-text-gradient" },
@@ -199,7 +200,7 @@ const projects: Project[] = [
   {
     name: "Slick ERP",
     description:
-      "Enterprise ERP platform (Molham Team) built as an Nx monorepo with React, Node.js, tRPC, PostgreSQL and a Drizzle + Kysely data layer. Contributed across web, server, shared libraries and mobile: survey data workflows (Excel import/export with scoring, submissions report history, Arabic consent forms with autocomplete), archived surveys, program sections, donors, permission-aware invitations and notifications, AG Grid filter persistence and server-side pagination.",
+      "Contributing Full-Stack Developer on an existing enterprise ERP (Molham Team), built as an Nx monorepo with React, Node.js, tRPC, PostgreSQL and a Drizzle + Kysely data layer. Worked across web, API, shared libraries and mobile: survey data workflows (Excel import/export with scoring, submissions report history, Arabic consent forms with autocomplete), archived surveys, program sections, donors, media assistants, permission-aware invitations and notifications, AG Grid filter persistence and server-side beneficiary pagination.",
     tags: [
       { name: "tRPC", color: "blue-text-gradient" },
       { name: "Drizzle + Kysely", color: "green-text-gradient" },
@@ -250,9 +251,10 @@ const projects: Project[] = [
       "https://play.google.com/store/apps/details?id=com.erpslick.surveys",
   },
   {
-    name: "Masarifi",
+    name: "Masarifi — Personal Finance App",
+    status: "In progress",
     description:
-      "Bilingual (Arabic/English) personal-finance app for the Gulf region built with Expo / React Native on top of an Express 5 + Drizzle + PostgreSQL API. I productionised and deployed it on a Linux VPS: Nginx reverse proxy, PM2, Certbot TLS, GitHub Actions CI/CD, snapshot backups, rollback script and health checks.",
+      "Bilingual (Arabic/English, RTL) personal-finance app for the Gulf region: accounts, multi-currency transactions, transfers, savings wallets with goals, budgets, commitments, debts & payments, reports/statistics and a 42-endpoint REST API. Built with Expo / React Native + Expo Router on an Express 5 + Drizzle ORM + PostgreSQL backend, deployed on a Linux VPS (Nginx, PM2, TLS, GitHub Actions CI/CD, backups & rollback). In progress: self-hosted PostgreSQL on the VPS and backend-owned authentication with Better Auth, removing third-party auth.",
     tags: [
       { name: "React Native", color: "blue-text-gradient" },
       { name: "Express", color: "white-text-gradient" },
@@ -265,8 +267,9 @@ const projects: Project[] = [
   },
   {
     name: "Rouvana Tours",
+    status: "Under development",
     description:
-      "Tourism platform in progress: a Nuxt 3 front-end (activities, packages, cities, blog) with Pinia, TanStack Vue Query/Form, full ar/en i18n with RTL, and a NestJS + PostgreSQL API replacing the static data with real search and booking flows.",
+      "Tourism platform under development: a Nuxt 3 front-end (activities, packages, cities, hotels, flights, blog) with Pinia, TanStack Vue Query/Form and ar/en i18n with RTL, plus initial NestJS REST endpoints exposing cities, activities and packages from seeded data and wired into the existing pages. The hosted site remains the static UI; the API layer is being built out locally.",
     tags: [
       { name: "Nuxt 3", color: "green-text-gradient" },
       { name: "NestJS", color: "white-text-gradient" },
@@ -278,8 +281,9 @@ const projects: Project[] = [
   },
   {
     name: "Cyborg — Game Discovery",
+    status: "In progress",
     description:
-      "Full-stack game discovery platform (Nuxt 3) currently being converted from a static UI to a real backend: tRPC routers for auth, games, library, favorites, follows and profiles over PostgreSQL with Drizzle + Kysely.",
+      "Full-stack conversion of a static Nuxt 3 gaming UI into a real product: tRPC v11 + TanStack Vue Query on the client, Drizzle + Kysely over PostgreSQL, Zod validation, and services/repositories for auth, games, library, favorites, streamers/follows, profiles and an activity timeline.",
     tags: [
       { name: "Nuxt 3", color: "green-text-gradient" },
       { name: "tRPC", color: "blue-text-gradient" },
@@ -491,6 +495,25 @@ const projects: Project[] = [
     project_link: "https://landing-page-react-tawny.vercel.app",
   },
 ];
+
+const featuredOrder = [
+  "ERP — Accounting Module",
+  "Slick ERP",
+  "Customer Support Platform — ShamCash Admin",
+  "Performance Study & perf-journeys",
+  "Masarifi — Personal Finance App",
+  "Rouvana Tours",
+  "Cyborg — Game Discovery",
+  "Quran Legends",
+  "Zentry-Inspired Motion Study",
+  "Slick Surveys",
+];
+
+const projects: Project[] = [...projectsData].sort((a, b) => {
+  const ai = featuredOrder.indexOf(a.name);
+  const bi = featuredOrder.indexOf(b.name);
+  return (ai === -1 ? Number.MAX_SAFE_INTEGER : ai) - (bi === -1 ? Number.MAX_SAFE_INTEGER : bi);
+});
 
 export {
   navLinks,

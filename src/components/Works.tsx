@@ -19,6 +19,7 @@ interface Project {
   image: string;
   source_code_link?: string;
   project_link?: string;
+  status?: string;
 }
 
 const ProjectCard = ({
@@ -29,6 +30,7 @@ const ProjectCard = ({
   image,
   project_link,
   source_code_link,
+  status,
 }: Project & { index: number }) => {
   return (
     <motion.div
@@ -58,6 +60,12 @@ const ProjectCard = ({
             decoding="async"
             className="object-cover w-full h-full rounded-2xl"
           />
+
+          {status && (
+            <span className="absolute top-3 left-3 px-3 py-1 text-[12px] font-semibold text-white bg-black/70 border border-white/20 rounded-full backdrop-blur-sm">
+              {status}
+            </span>
+          )}
 
           {source_code_link && (
             <span
